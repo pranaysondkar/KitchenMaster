@@ -1,0 +1,6 @@
+{
+  "name": "KitchenMaster iOS",
+  "description": "An iOS-inspired kitchen inventory and AI recipe generator. Track your ingredients, get smart recipe suggestions based on what you have, and manage your favorites and shopping lists with a sleek, native feel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

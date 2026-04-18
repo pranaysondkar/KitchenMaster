@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Ingredient": {
+      "title": "Ingredient",
+      "description": "An ingredient in the kitchen",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "string" },
+        "unit": { "type": "string" }
+      },
+      "required": ["id", "name", "category"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A saved recipe",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "image": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "prepTime": { "type": "number" },
+        "servings": { "type": "number" },
+        "ingredients": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "instructions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "title"]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "An item in the shopping list",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "amount": { "type": "string" },
+        "unit": { "type": "string" },
+        "checked": { "type": "boolean" }
+      },
+      "required": ["id", "name", "checked"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile context"
+    },
+    "users/{userId}/inventory/{ingredientId}": {
+      "schema": "Ingredient",
+      "description": "Ingredients currently in the kitchen"
+    },
+    "users/{userId}/favorites/{recipeId}": {
+      "schema": "Recipe",
+      "description": "User's favorite recipes"
+    },
+    "users/{userId}/shoppingList/{itemId}": {
+      "schema": "ShoppingItem",
+      "description": "User's shopping list items"
+    },
+    "users/{userId}/cookedHistory/{historyId}": {
+      "schema": "Recipe",
+      "description": "User's history of cooked recipes"
+    }
+  }
+}

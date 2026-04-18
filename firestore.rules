@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Auth helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 1. Users collection
+    match /users/{userId} {
+      function isValidUser(data) {
+        return data.uid == request.auth.uid &&
+               data.email is string && data.email.size() < 256;
+      }
+
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data) &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email']);
+
+      // 2. Inventory subcollection
+      match /inventory/{ingredientId} {
+        function isValidIngredient(data) {
+          return data.keys().hasAll(['name', 'category']) &&
+                 data.name is string && data.name.size() <= 100 &&
+                 data.category is string && data.category.size() <= 50;
+        }
+
+        allow list, get: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(ingredientId) && isValidIngredient(request.resource.data);
+        allow update: if isOwner(userId) && isValidIngredient(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      // 3. Favorites subcollection
+      match /favorites/{recipeId} {
+        function isValidRecipe(data) {
+          return data.keys().hasAll(['title']) &&
+                 data.title is string && data.title.size() <= 200;
+        }
+
+        allow list, get: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(recipeId) && isValidRecipe(request.resource.data);
+        allow update: if isOwner(userId) && isValidRecipe(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      // 4. Shopping List subcollection
+      match /shoppingList/{itemId} {
+        function isValidShoppingItem(data) {
+          return data.keys().hasAll(['name', 'checked']) &&
+                 data.name is string && data.name.size() <= 100 &&
+                 data.checked is bool;
+        }
+
+        allow list, get: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(itemId) && isValidShoppingItem(request.resource.data);
+        allow update: if isOwner(userId) && isValidShoppingItem(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      // 5. Cooked History subcollection
+      match /cookedHistory/{historyId} {
+        allow list, get: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(historyId);
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}
