@@ -223,7 +223,7 @@ fun RecipesScreen(viewModel: MainViewModel) {
                             contentAlignment = Alignment.Center
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Icon(Icons.Default.Restaurant, contentDescription = null, size = 48.dp, tint = SlateLight)
+                                Icon(Icons.Default.Restaurant, contentDescription = null, modifier = Modifier.size(48.dp), tint = SlateLight)
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = "Ready to create. Pick sourcing items.",
@@ -258,7 +258,7 @@ fun RecipesScreen(viewModel: MainViewModel) {
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(Icons.Default.FavoriteBorder, contentDescription = null, size = 48.dp, tint = SlateLight)
+                            Icon(Icons.Default.FavoriteBorder, contentDescription = null, modifier = Modifier.size(48.dp), tint = SlateLight)
                             Spacer(modifier = Modifier.height(8.dp))
                             Text("No favorite recipes bookmarked yet", fontSize = 13.sp, color = SlateLight)
                         }

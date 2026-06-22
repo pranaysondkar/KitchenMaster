@@ -2,5 +2,7 @@
   "name": "KitchenMaster Atelier",
   "description": "A professional-grade kitchen management ecosystem and AI culinary studio. Track inventory with precision, generate expert-level recipes, and architect your weekly meal strategy with a sophisticated slate-themed interface.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

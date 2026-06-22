@@ -173,7 +173,7 @@ fun StockScreen(viewModel: MainViewModel) {
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Default.Inbox, contentDescription = null, size = 48.dp, tint = SlateLight)
+                        Icon(Icons.Default.Inbox, contentDescription = null, modifier = Modifier.size(48.dp), tint = SlateLight)
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(text = "No provisions found", fontSize = 14.sp, color = SlateLight, fontWeight = FontWeight.SemiBold)
                     }

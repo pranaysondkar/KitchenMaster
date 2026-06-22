@@ -84,7 +84,7 @@ fun MealPlanScreen(viewModel: MainViewModel) {
                 colors = ButtonDefaults.buttonColors(containerColor = PaletteRed),
                 shape = RoundedCornerShape(12.dp),
                 contentPadding = PaddingValues(16.dp),
-                disabled = isGenerating
+                enabled = !isGenerating
             ) {
                 if (isGenerating) {
                     CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp))
@@ -103,7 +103,7 @@ fun MealPlanScreen(viewModel: MainViewModel) {
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Default.CalendarToday, contentDescription = null, size = 48.dp, tint = SlateLight)
+                        Icon(Icons.Default.CalendarToday, contentDescription = null, modifier = Modifier.size(48.dp), tint = SlateLight)
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = "No plan created yet. Trigger strategery.",
@@ -179,7 +179,7 @@ fun MealPlanScreen(viewModel: MainViewModel) {
                             Column(
                                 modifier = Modifier.fillMaxSize(),
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalArrangement = Arrangement.Center
                             ) {
                                 CircularProgressIndicator(color = PaletteGreen)
                                 Spacer(modifier = Modifier.height(8.dp))

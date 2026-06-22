@@ -72,13 +72,14 @@ class GeminiService {
                 
                 // Parse the response format of Gemini API
                 // Root response has candidates -> content -> parts -> text
-                val responseMap = gson.fromJson(responseBodyStr, Map::class.java)
-                val candidates = responseMap["candidates"] as? List<*>
-                val firstCandidate = candidates?.firstOrNull() as? Map<*, *>
-                val content = firstCandidate["content"] as? Map<*, *>
-                val parts = content["parts"] as? List<*>
-                val firstPart = parts?.firstOrNull() as? Map<*, *>
-                firstPart["text"] as? String
+                @Suppress("UNCHECKED_CAST")
+                val responseMap = gson.fromJson(responseBodyStr, Map::class.java) as? Map<String, Any>
+                val candidates = responseMap?.get("candidates") as? List<*>
+                val firstCandidate = candidates?.firstOrNull() as? Map<String, Any>
+                val content = firstCandidate?.get("content") as? Map<String, Any>
+                val parts = content?.get("parts") as? List<*>
+                val firstPart = parts?.firstOrNull() as? Map<String, Any>
+                firstPart?.get("text") as? String
             }
         } catch (e: Exception) {
             Log.e("GeminiService", "Error calling Gemini API", e)
@@ -97,8 +98,9 @@ class GeminiService {
         
         val rawResponse = queryGeminiRaw(prompt) ?: return "Other"
         return try {
-            val resMap = gson.fromJson(rawResponse, Map::class.java)
-            resMap["category"]?.toString() ?: "Other"
+            @Suppress("UNCHECKED_CAST")
+            val resMap = gson.fromJson(rawResponse, Map::class.java) as? Map<String, Any>
+            resMap?.get("category")?.toString() ?: "Other"
         } catch (e: Exception) {
             "Other"
         }

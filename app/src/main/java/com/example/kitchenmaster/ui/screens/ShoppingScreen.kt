@@ -167,7 +167,7 @@ fun ShoppingScreen(viewModel: MainViewModel) {
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Default.CheckCircle, contentDescription = null, size = 48.dp, tint = PaletteGreen)
+                        Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(48.dp), tint = PaletteGreen)
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(text = "Supply line clear!", fontSize = 14.sp, color = SlateLight, fontWeight = FontWeight.Bold)
                     }
