@@ -30,7 +30,7 @@ service cloud.firestore {
       allow get: if isOwner(userId);
       allow create: if isOwner(userId) && isValidUser(request.resource.data);
       allow update: if isOwner(userId) && isValidUser(request.resource.data) &&
-                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email']);
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email', 'lastLogin', 'context']);
 
       // 2. Inventory subcollection
       match /inventory/{ingredientId} {
@@ -79,6 +79,11 @@ service cloud.firestore {
         allow create: if isOwner(userId) && isValidId(historyId);
         allow delete: if isOwner(userId);
       }
+    }
+
+    // Test collection for connectivity checks
+    match /test/connection {
+      allow get: if true;
     }
   }
 }
